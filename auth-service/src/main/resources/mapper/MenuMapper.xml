@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ekb.auth.mapper.MenuMapper">
+
+    <!-- 根据用户ID查询权限标识列表(超级管理员拥有全部权限) -->
+    <select id="selectPermsByUserId" resultType="java.lang.String">
+        SELECT DISTINCT m.perms
+        FROM sys_menu m
+        <where>
+            m.perms IS NOT NULL AND m.perms != '' AND m.status = 1
+            <choose>
+                <!-- 超级管理员拥有全部权限 -->
+                <when test="userId == 1">
+                    AND 1 = 1
+                </when>
+                <otherwise>
+                    AND m.id IN (
+                        SELECT rm.menu_id
+                        FROM sys_role_menu rm
+                        INNER JOIN sys_user_role ur ON rm.role_id = ur.role_id
+                        INNER JOIN sys_role r ON ur.role_id = r.id
+                        WHERE ur.user_id = #{userId} AND r.status = 1
+                    )
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+
+    <!-- 根据角色ID查询菜单列表 -->
+    <select id="selectMenusByRoleId" resultType="com.ekb.auth.entity.Menu">
+        SELECT m.*
+        FROM sys_menu m
+        INNER JOIN sys_role_menu rm ON m.id = rm.menu_id
+        WHERE rm.role_id = #{roleId} AND m.status = 1
+        ORDER BY m.sort
+    </select>
+
+    <!-- 根据用户ID查询菜单树(仅目录/菜单,不含按钮;超级管理员拥有全部) -->
+    <select id="selectMenuTreeByUserId" resultType="com.ekb.auth.entity.Menu">
+        SELECT m.id, m.parent_id, m.name, m.path, m.component, m.perms, m.type, m.icon, m.sort, m.visible, m.status, m.created_at
+        FROM sys_menu m
+        <where>
+            m.type IN (0, 1) AND m.status = 1 AND m.visible = 1
+            <choose>
+                <when test="userId == 1">
+                    AND 1 = 1
+                </when>
+                <otherwise>
+                    AND m.id IN (
+                        SELECT rm.menu_id
+                        FROM sys_role_menu rm
+                        INNER JOIN sys_user_role ur ON rm.role_id = ur.role_id
+                        INNER JOIN sys_role r ON ur.role_id = r.id
+                        WHERE ur.user_id = #{userId} AND r.status = 1
+                    )
+                </otherwise>
+            </choose>
+        </where>
+        ORDER BY m.parent_id, m.sort
+    </select>
+
+</mapper>

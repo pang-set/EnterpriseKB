@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ekb.knowledge.mapper.DocumentMapper">
+
+    <resultMap id="documentDTOMap" type="com.ekb.knowledge.dto.DocumentDTO">
+        <id property="id" column="id"/>
+        <result property="workspaceId" column="workspace_id"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="categoryName" column="category_name"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="summary" column="summary"/>
+        <result property="filePath" column="file_path"/>
+        <result property="fileType" column="file_type"/>
+        <result property="status" column="status"/>
+        <result property="authorId" column="author_id"/>
+        <result property="authorName" column="author_name"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="likeCount" column="like_count"/>
+        <result property="version" column="version"/>
+        <result property="vectorStatus" column="vector_status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectDocPage" resultMap="documentDTOMap">
+        SELECT d.*,
+               c.name AS category_name
+        FROM kb_document d
+        LEFT JOIN kb_category c ON d.category_id = c.id
+        <where>
+            <if test="req.workspaceId != null">
+                AND d.workspace_id = #{req.workspaceId}
+            </if>
+            <if test="req.categoryId != null">
+                AND d.category_id = #{req.categoryId}
+            </if>
+            <if test="req.keyword != null and req.keyword != ''">
+                AND (d.title LIKE CONCAT('%', #{req.keyword}, '%')
+                  OR d.content LIKE CONCAT('%', #{req.keyword}, '%')
+                  OR d.summary LIKE CONCAT('%', #{req.keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY d.created_at DESC
+    </select>
+
+</mapper>

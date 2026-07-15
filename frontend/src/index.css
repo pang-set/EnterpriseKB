@@ -1,0 +1,233 @@
+:root {
+  --color-primary: #3b5bdb;
+  --color-primary-light: rgba(59, 91, 219, 0.08);
+  --color-primary-hover: #5f77e8;
+  --color-bg: #f3f4f8;
+  --color-bg-card: #ffffff;
+  --color-text: #1c2c6b;
+  --color-text-secondary: #6b7280;
+  --color-border: #edf0f5;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 12px rgba(28, 44, 107, 0.06);
+  --shadow-lg: 0 8px 24px rgba(28, 44, 107, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* ── 滚动条 ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── 全局焦点环 ── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── 链接 ── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── 页面入场动画 ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up    { animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in-right { animation: fadeInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in       { animation: fadeIn 0.35s ease both; }
+.animate-scale-in      { animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── 错峰入场 ── */
+.stagger-1 { animation-delay: 0s; }
+.stagger-2 { animation-delay: 0.06s; }
+.stagger-3 { animation-delay: 0.12s; }
+.stagger-4 { animation-delay: 0.18s; }
+.stagger-5 { animation-delay: 0.24s; }
+.stagger-6 { animation-delay: 0.30s; }
+
+/* ── 渐变工具类 ── */
+.gradient-primary {
+  background: linear-gradient(135deg, #3b5bdb 0%, #5f77e8 50%, #1864ab 100%);
+}
+
+/* ── 卡片悬浮 ── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── 骨架屏闪烁 ── */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f3f4f6 25%, #edf0f5 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── ProLayout 全局覆盖 ── */
+.ant-pro-page-container-children-content {
+  margin-block: 0 !important;
+}
+
+/* ProTable 搜索区域 */
+.ant-pro-table-search {
+  margin-bottom: 16px !important;
+  padding: 20px 20px 4px !important;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 8px rgba(28, 44, 107, 0.04);
+}
+
+/* 统一表单间距 */
+.ant-form-item {
+  margin-bottom: 16px;
+}
+
+/* ── 侧边栏 ── */
+.ant-pro-sider-logo {
+  border-bottom: 1px solid #edf0f5;
+  padding: 0 20px !important;
+}
+
+.ant-pro-sider-collapsed .ant-pro-sider-logo {
+  padding: 0 12px !important;
+}
+
+/* 菜单项悬浮 */
+.ant-pro-base-menu-inline-item:hover {
+  border-radius: 8px;
+}
+
+/* ── 快捷入口 ── */
+.quick-link-card {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+}
+.quick-link-card:hover {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, rgba(59, 91, 219, 0.03), #fff) !important;
+}
+
+/* ── 时间轴 ── */
+.timeline-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ── 登录页动画 ── */
+@keyframes loginFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%      { transform: translateY(-8px) rotate(1deg); }
+  66%      { transform: translateY(4px) rotate(-0.5deg); }
+}
+
+.login-float-1 { animation: loginFloat 8s ease-in-out infinite; }
+.login-float-2 { animation: loginFloat 10s ease-in-out infinite 1s; }
+.login-float-3 { animation: loginFloat 12s ease-in-out infinite 2s; }
+
+/* ── 文本选中 ── */
+::selection {
+  background: rgba(59, 91, 219, 0.15);
+  color: inherit;
+}
+
+/* ── 禁选 ── */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── 键盘按键样式 ── */
+.ant-typography kbd,
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #6b7280;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  font-family: inherit;
+  margin: 0 1px;
+}
+
+/* ── 响应式优化 ── */
+@media (max-width: 768px) {
+  .ant-pro-page-container {
+    padding-inline: 12px !important;
+  }
+}
